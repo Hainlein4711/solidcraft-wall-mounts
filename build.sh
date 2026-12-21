@@ -9,5 +9,5 @@ wasm-tools component new crate/target/wasm32-unknown-unknown/release/wall_mounts
 "$CLI" plugin check wall-mounts
 "$CLI" plugin test wall-mounts --require-cases
 rm -f wall-mounts.zip
-(cd wall-mounts && zip -rq ../wall-mounts.zip plugin.json wall-mounts.wasm icons)
+(cd wall-mounts && zip -rq ../wall-mounts.zip plugin.json wall-mounts.wasm icons choices)
 echo "done: wall-mounts.zip"

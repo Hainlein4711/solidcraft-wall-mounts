@@ -3,7 +3,7 @@
   "id": "wall-mounts",
   "name": "Wall Mounts",
   "kind": "plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Hooks, clips & shelves for SKÅDIS, openGrid, Multiconnect, HSW/GOEWS, French cleats and pegboards: put mounts on any face of your part, or print them alone.",
@@ -24,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "wall-mounts-0.1.0.zip",
+      "asset": "wall-mounts-0.1.1.zip",
       "role": "package"
     },
     {

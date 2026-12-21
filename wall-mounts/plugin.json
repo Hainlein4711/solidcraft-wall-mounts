@@ -1,7 +1,7 @@
 {
   "id": "wall-mounts",
   "name": "Wall Mounts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_host_version": "0.68.0",
   "description": "Wall-system attachments in one plugin: SKÅDIS-compatible hooks, clips and shelves; openGrid snaps, Multiconnect slots, Underware channels; HSW and GOEWS hex-wall parts; French cleats and pegboard hooks.",
   "updates": {
@@ -155,7 +155,8 @@
               "default": 0.25,
               "minimum": 0,
               "maximum": 1,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-wall-mounts#readme"
             },
             "angle": {
               "type": "number",
@@ -225,7 +226,8 @@
               "minimum": 0,
               "maximum": 1,
               "unit": "mm",
-              "x-solidcraft-section": "Fit & options"
+              "x-solidcraft-section": "Fit & options",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-wall-mounts#readme"
             },
             "generate_clips": {
               "type": "boolean",
@@ -261,18 +263,22 @@
               "oneOf": [
                 {
                   "const": "j-hook",
-                  "title": "J-hook (45° front lip)"
+                  "title": "J-hook (45° front lip)",
+                  "x-solidcraft-image": "choices/hook-j.png"
                 },
                 {
                   "const": "l-hook",
-                  "title": "L-hook (90° front lip)"
+                  "title": "L-hook (90° front lip)",
+                  "x-solidcraft-image": "choices/hook-l.png"
                 },
                 {
                   "const": "double-prong",
-                  "title": "Double-prong tool hook"
+                  "title": "Double-prong tool hook",
+                  "x-solidcraft-image": "choices/hook-double.png"
                 }
               ],
-              "x-solidcraft-section": "Setup & dimensions"
+              "x-solidcraft-section": "Setup & dimensions",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-wall-mounts#readme"
             },
             "arm_length": {
               "type": "number",
@@ -326,7 +332,8 @@
               "default": 0.25,
               "minimum": 0,
               "maximum": 1,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-wall-mounts#readme"
             }
           },
           "x-solidcraft-submit-label": "Create Skadis Hook",
@@ -391,13 +398,16 @@
               "oneOf": [
                 {
                   "const": "clip-slots",
-                  "title": "Two-piece clip slots + flat clips"
+                  "title": "Two-piece clip slots + flat clips",
+                  "x-solidcraft-image": "choices/tray-clips.png"
                 },
                 {
                   "const": "direct-hooks",
-                  "title": "Direct hooks on back wall"
+                  "title": "Direct hooks on back wall",
+                  "x-solidcraft-image": "choices/tray-direct.png"
                 }
-              ]
+              ],
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-wall-mounts#readme"
             },
             "board_thickness": {
               "type": "number",
@@ -413,7 +423,8 @@
               "default": 0.25,
               "minimum": 0,
               "maximum": 1,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-wall-mounts#readme"
             }
           },
           "x-solidcraft-submit-label": "Create Shelf Tray",
@@ -482,7 +493,8 @@
               "minimum": 0,
               "maximum": 0.8,
               "unit": "mm",
-              "x-solidcraft-section": "Fit & options"
+              "x-solidcraft-section": "Fit & options",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-wall-mounts#readme"
             },
             "angle": {
               "type": "number",
@@ -564,7 +576,8 @@
               "minimum": 0,
               "maximum": 0.8,
               "unit": "mm",
-              "x-solidcraft-section": "Fit & options"
+              "x-solidcraft-section": "Fit & options",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-wall-mounts#readme"
             },
             "angle": {
               "type": "number",
@@ -666,7 +679,8 @@
               "default": 0.2,
               "minimum": 0,
               "maximum": 0.8,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-wall-mounts#readme"
             }
           },
           "x-solidcraft-submit-label": "Create Cable Channel",
@@ -726,7 +740,8 @@
               "default": 0.3,
               "minimum": 0,
               "maximum": 0.8,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-wall-mounts#readme"
             }
           },
           "x-solidcraft-submit-label": "Create Brick Cradle",
@@ -811,7 +826,8 @@
               "minimum": 0,
               "maximum": 0.8,
               "unit": "mm",
-              "x-solidcraft-section": "Fit & options"
+              "x-solidcraft-section": "Fit & options",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-wall-mounts#readme"
             },
             "angle": {
               "type": "number",
@@ -842,17 +858,21 @@
               "oneOf": [
                 {
                   "const": "hollow",
-                  "title": "Hollow (13 mm hex socket)"
+                  "title": "Hollow (13 mm hex socket)",
+                  "x-solidcraft-image": "choices/hsw-hollow.png"
                 },
                 {
                   "const": "screw",
-                  "title": "Screw mount (round bore)"
+                  "title": "Screw mount (round bore)",
+                  "x-solidcraft-image": "choices/hsw-screw.png"
                 },
                 {
                   "const": "hook",
-                  "title": "J-hook insert"
+                  "title": "J-hook insert",
+                  "x-solidcraft-image": "choices/hsw-hook.png"
                 }
-              ]
+              ],
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-wall-mounts#readme"
             },
             "wall_depth": {
               "type": "number",
@@ -884,7 +904,8 @@
               "default": 0.2,
               "minimum": 0,
               "maximum": 0.8,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-wall-mounts#readme"
             }
           },
           "x-solidcraft-submit-label": "Create HSW Insert",
@@ -954,7 +975,8 @@
               "minimum": 0,
               "maximum": 0.8,
               "unit": "mm",
-              "x-solidcraft-section": "Fit & options"
+              "x-solidcraft-section": "Fit & options",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-wall-mounts#readme"
             },
             "angle": {
               "type": "number",
@@ -1222,7 +1244,8 @@
               "default": 0.25,
               "minimum": 0,
               "maximum": 0.8,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-wall-mounts#readme"
             },
             "angle": {
               "type": "number",
@@ -1313,7 +1336,8 @@
               "default": 0.2,
               "minimum": 0,
               "maximum": 0.8,
-              "unit": "mm"
+              "unit": "mm",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-wall-mounts#readme"
             },
             "angle": {
               "type": "number",
