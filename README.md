@@ -105,6 +105,13 @@ SKÅDIS dimensions: `5.0 mm` slot width, `15.0 mm` slot height, `40.0 mm` pitch 
 ./build.sh
 ```
 
+## Works well with
+
+- **[Tool Inserts](https://workshop.solidcraft.io/plugin/hainlein/tool-inserts)** — Combine wall hooks and shelves with custom shadow-board tool pockets.
+- **[Brackets](https://workshop.solidcraft.io/plugin/hainlein/brackets)** — Add heavy-duty shelf supports, U-saddles, and desk clamps to your workshop.
+- **[Vac Adapter](https://workshop.solidcraft.io/plugin/hainlein/vac-adapter)** — Organize dust-collection hoses and adapters right on your pegboard or French cleat.
+- **[FDM Toolkit](https://workshop.solidcraft.io/plugin/hainlein/fdm-toolkit)** — Add part labels, heat-set inserts, and check print orientation.
+
 ## Feedback
 
 **Tell us what you hang on your wall.** Missing a wall system, a hook shape or a size? Leave a comment on the [SolidCraft Workshop page](https://workshop.solidcraft.io/plugin/hainlein/wall-mounts) or open an issue on [GitHub Issues](https://github.com/Hainlein4711/solidcraft-wall-mounts/issues). Every comment is read and answered.
