@@ -1,0 +1,11 @@
+{
+  "entry": "goews-tile",
+  "params": {
+    "columns": 1,
+    "rows": 2
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "between 2 and 5"
+  }
+}

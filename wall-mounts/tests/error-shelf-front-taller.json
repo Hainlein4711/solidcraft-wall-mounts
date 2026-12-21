@@ -1,0 +1,12 @@
+{
+  "entry": "skadis-shelf-tray",
+  "params": {
+    "width": 88,
+    "back_height": 40,
+    "front_height": 50
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "cannot exceed back_height"
+  }
+}

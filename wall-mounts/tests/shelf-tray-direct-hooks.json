@@ -1,0 +1,21 @@
+{
+  "entry": "skadis-shelf-tray",
+  "params": {
+    "width": 128,
+    "depth": 60,
+    "back_height": 52,
+    "front_height": 24,
+    "mount_style": "direct-hooks"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "columns": 3,
+        "mount_style": "direct-hooks"
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

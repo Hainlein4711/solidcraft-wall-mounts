@@ -1,0 +1,11 @@
+{
+  "entry": "attach-french-cleat",
+  "design": "big-plate.sc",
+  "params": {
+    "faces": []
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "pick at least one point"
+  }
+}

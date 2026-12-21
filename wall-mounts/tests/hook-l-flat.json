@@ -1,0 +1,20 @@
+{
+  "entry": "skadis-hook",
+  "params": {
+    "hook_type": "l-hook",
+    "arm_length": 45,
+    "lip_height": 0,
+    "stabilizer": false
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "hook_type": "l-hook",
+        "stabilizer": false
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

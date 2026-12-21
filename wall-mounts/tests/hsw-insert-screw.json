@@ -1,0 +1,17 @@
+{
+  "entry": "hsw-insert",
+  "params": {
+    "insert_type": "screw",
+    "bore_diameter": 4.5
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "insert_type": "screw"
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

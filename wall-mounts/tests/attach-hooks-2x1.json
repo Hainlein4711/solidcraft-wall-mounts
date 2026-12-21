@@ -1,0 +1,35 @@
+{
+  "entry": "attach-skadis-hooks",
+  "design": "big-plate.sc",
+  "params": {
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          150,
+          150,
+          10
+        ]
+      }
+    ],
+    "columns": 2,
+    "rows": 1,
+    "hook_style": "reinforced",
+    "stabilizer": "aligned-40"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "hooks": 2,
+        "stabilizers": 2,
+        "columns": 2,
+        "rows": 1
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Brick Cradle</title>
+  <path d="M10 24 L20 24 L20 42 L44 42 L44 24 L54 24 L54 50 L10 50 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M22 18 L42 18 L42 40 L22 40 Z" fill="#f1d2af" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

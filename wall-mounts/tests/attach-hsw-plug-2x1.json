@@ -1,0 +1,32 @@
+{
+  "entry": "attach-hsw-plug",
+  "design": "big-plate.sc",
+  "params": {
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          150,
+          150,
+          10
+        ]
+      }
+    ],
+    "columns": 2,
+    "rows": 1,
+    "plug_size": "wall-cell"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "plugs": 2,
+        "plug_size": "wall-cell"
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "entry": "attach-french-cleat",
+  "design": "big-plate.sc",
+  "params": {
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          150,
+          150,
+          10
+        ]
+      }
+    ],
+    "cleat_length": 100,
+    "lower_spacer": true
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "cleats": 1,
+        "spacers": 1
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

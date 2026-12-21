@@ -1,0 +1,12 @@
+{
+  "entry": "skadis-hook",
+  "params": {
+    "hook_type": "double-prong",
+    "prong_spacing": 12,
+    "arm_thickness": 10
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "arm_thickness + 4 mm"
+  }
+}

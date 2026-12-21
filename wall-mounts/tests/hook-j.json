@@ -1,0 +1,20 @@
+{
+  "entry": "skadis-hook",
+  "params": {
+    "hook_type": "j-hook",
+    "arm_length": 35,
+    "lip_height": 14,
+    "stabilizer": true
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "hook_type": "j-hook",
+        "stabilizer": true
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

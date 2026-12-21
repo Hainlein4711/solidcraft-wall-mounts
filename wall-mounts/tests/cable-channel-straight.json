@@ -1,0 +1,19 @@
+{
+  "entry": "cable-channel",
+  "params": {
+    "shape": "straight",
+    "grid_length": 4,
+    "snap_lips": true
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "shape": "straight",
+        "grid_length": 4
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

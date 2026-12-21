@@ -1,0 +1,21 @@
+{
+  "entry": "skadis-hook",
+  "params": {
+    "hook_type": "double-prong",
+    "arm_length": 40,
+    "lip_height": 10,
+    "prong_spacing": 40,
+    "stabilizer": true
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "hook_type": "double-prong",
+        "stabilizer": true
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

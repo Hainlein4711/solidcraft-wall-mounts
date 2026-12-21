@@ -1,0 +1,5 @@
+crate/target/
+wall-mounts/wall-mounts.wasm
+wall-mounts.zip
+wall-mounts-*.zip
+out/

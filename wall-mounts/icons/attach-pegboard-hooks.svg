@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Attach Pegboard Hooks</title>
+  <path d="M10 12 L54 12 L54 52 L10 52 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="22" cy="24" r="3.5" fill="#e2e8ef" stroke="#34465b" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="42" cy="24" r="3.5" fill="#e2e8ef" stroke="#34465b" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="22" cy="40" r="3.5" fill="#e2e8ef" stroke="#34465b" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="42" cy="40" r="3.5" fill="#e2e8ef" stroke="#34465b" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

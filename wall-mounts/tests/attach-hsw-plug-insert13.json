@@ -1,0 +1,33 @@
+{
+  "entry": "attach-hsw-plug",
+  "design": "big-plate.sc",
+  "params": {
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          150,
+          150,
+          10
+        ]
+      }
+    ],
+    "columns": 2,
+    "rows": 2,
+    "plug_size": "insert-13",
+    "pitch": 25
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "plugs": 4,
+        "plug_size": "insert-13"
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

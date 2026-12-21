@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Attach Euro Hooks</title>
+  <path d="M10 10 L54 10 L54 54 L10 54 Z" fill="#236ead" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19 17 L23 17 L23 27 L19 27 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 17 L34 17 L34 27 L30 27 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M41 17 L45 17 L45 27 L41 27 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19 37 L23 37 L23 47 L19 47 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 37 L34 37 L34 47 L30 47 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M41 37 L45 37 L45 47 L41 47 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

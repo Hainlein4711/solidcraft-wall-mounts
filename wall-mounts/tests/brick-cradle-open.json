@@ -1,0 +1,20 @@
+{
+  "entry": "brick-cradle",
+  "params": {
+    "brick_width": 52,
+    "brick_thickness": 30,
+    "grid_length": 3,
+    "open_ends": true
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "grid_length": 3,
+        "open_ends": true
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

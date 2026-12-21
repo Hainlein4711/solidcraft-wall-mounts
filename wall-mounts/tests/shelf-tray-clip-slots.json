@@ -1,0 +1,21 @@
+{
+  "entry": "skadis-shelf-tray",
+  "params": {
+    "width": 88,
+    "depth": 55,
+    "back_height": 48,
+    "front_height": 22,
+    "mount_style": "clip-slots"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "columns": 2,
+        "mount_style": "clip-slots"
+      }
+    },
+    "model": {
+      "body_count": 3
+    }
+  }
+}

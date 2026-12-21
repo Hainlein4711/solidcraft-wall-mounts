@@ -1,0 +1,32 @@
+{
+  "entry": "attach-snap",
+  "design": "big-plate.sc",
+  "params": {
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          150,
+          150,
+          10
+        ]
+      }
+    ],
+    "columns": 2,
+    "rows": 2,
+    "board_profile": "lite"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "snaps": 4,
+        "board_profile": "lite"
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

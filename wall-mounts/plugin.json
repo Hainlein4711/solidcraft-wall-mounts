@@ -1,0 +1,1334 @@
+{
+  "id": "wall-mounts",
+  "name": "Wall Mounts",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Wall-system attachments in one plugin: SKÅDIS-compatible hooks, clips and shelves; openGrid snaps, Multiconnect slots, Underware channels; HSW and GOEWS hex-wall parts; French cleats and pegboard hooks.",
+  "updates": {
+    "github": "Hainlein4711/solidcraft-wall-mounts"
+  },
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "runtime": {
+    "module": "wall-mounts.wasm",
+    "commands": [
+      "inspect.measure",
+      "model.faces",
+      "solid.box",
+      "sketch.create",
+      "sketch.line",
+      "sketch.finish",
+      "solid.extrude",
+      "solid.cylinder",
+      "solid.cone",
+      "view.fit"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Skadis Mounts",
+        "entries": [
+          "attach-skadis-hooks",
+          "attach-skadis-clip-mount",
+          "skadis-hook",
+          "skadis-shelf-tray"
+        ],
+        "icon": "icons/group-skadis.svg"
+      },
+      {
+        "label": "openGrid Mounts",
+        "entries": [
+          "attach-snap",
+          "multiconnect-slot",
+          "cable-channel",
+          "brick-cradle"
+        ],
+        "icon": "icons/group-opengrid.svg"
+      },
+      {
+        "label": "Hex Wall Mounts",
+        "entries": [
+          "attach-hsw-plug",
+          "hsw-insert",
+          "attach-goews-cleat",
+          "goews-tile"
+        ],
+        "icon": "icons/group-hex.svg"
+      },
+      {
+        "label": "Workshop Wall",
+        "entries": [
+          "attach-french-cleat",
+          "french-cleat-rail",
+          "attach-euro-hooks",
+          "attach-pegboard-hooks"
+        ],
+        "icon": "icons/group-workshop.svg"
+      }
+    ],
+    "entries": [
+      {
+        "name": "attach-skadis-hooks",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Attach SKÅDIS Hooks",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Target faces",
+              "description": "Pick one or more flat back faces where the 40 mm SKÅDIS hook grid will be joined.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              },
+              "x-solidcraft-section": "Setup & dimensions"
+            },
+            "columns": {
+              "type": "integer",
+              "title": "Columns (40 mm pitch)",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 6
+            },
+            "rows": {
+              "type": "integer",
+              "title": "Rows (40 mm pitch)",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 3
+            },
+            "hook_style": {
+              "type": "string",
+              "title": "Hook style",
+              "default": "reinforced",
+              "oneOf": [
+                {
+                  "const": "reinforced",
+                  "title": "Reinforced (45° upper gusset)"
+                },
+                {
+                  "const": "classic",
+                  "title": "Classic L-hook"
+                }
+              ]
+            },
+            "stabilizer": {
+              "type": "string",
+              "title": "Lower stabilizer pegs",
+              "default": "aligned-40",
+              "oneOf": [
+                {
+                  "const": "aligned-40",
+                  "title": "Aligned (40 mm below bottom row)"
+                },
+                {
+                  "const": "staggered-20",
+                  "title": "Staggered (20 mm offset)"
+                },
+                {
+                  "const": "none",
+                  "title": "None"
+                }
+              ],
+              "x-solidcraft-section": "Fit & options"
+            },
+            "board_thickness": {
+              "type": "number",
+              "title": "Board thickness",
+              "default": 5,
+              "minimum": 3.5,
+              "maximum": 8,
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0.25,
+              "minimum": 0,
+              "maximum": 1,
+              "unit": "mm"
+            },
+            "angle": {
+              "type": "number",
+              "title": "Rotation on face",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 360,
+              "unit": "deg"
+            }
+          },
+          "x-solidcraft-submit-label": "Attach Skadis Hooks",
+          "x-solidcraft-icon": "icons/attach-skadis-hooks.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "attach-skadis-clip-mount",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Attach Clip Slots & Flat Clips",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Target faces",
+              "description": "Pick one or more flat back faces to cut support-free locking clip slots.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              },
+              "x-solidcraft-section": "Setup & dimensions"
+            },
+            "columns": {
+              "type": "integer",
+              "title": "Columns (40 mm pitch)",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 6
+            },
+            "rows": {
+              "type": "integer",
+              "title": "Rows (40 mm pitch)",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 3
+            },
+            "board_thickness": {
+              "type": "number",
+              "title": "Board thickness",
+              "default": 5,
+              "minimum": 3.5,
+              "maximum": 8,
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0.25,
+              "minimum": 0,
+              "maximum": 1,
+              "unit": "mm",
+              "x-solidcraft-section": "Fit & options"
+            },
+            "generate_clips": {
+              "type": "boolean",
+              "title": "Generate flat-printed clips on Z = 0",
+              "default": true
+            },
+            "angle": {
+              "type": "number",
+              "title": "Rotation on face",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 360,
+              "unit": "deg"
+            }
+          },
+          "x-solidcraft-submit-label": "Attach Clip Mount",
+          "x-solidcraft-icon": "icons/attach-skadis-clip-mount.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "skadis-hook",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Flat-Printed SKÅDIS Hook",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "hook_type": {
+              "type": "string",
+              "title": "Hook type",
+              "default": "j-hook",
+              "oneOf": [
+                {
+                  "const": "j-hook",
+                  "title": "J-hook (45° front lip)"
+                },
+                {
+                  "const": "l-hook",
+                  "title": "L-hook (90° front lip)"
+                },
+                {
+                  "const": "double-prong",
+                  "title": "Double-prong tool hook"
+                }
+              ],
+              "x-solidcraft-section": "Setup & dimensions"
+            },
+            "arm_length": {
+              "type": "number",
+              "title": "Arm length",
+              "default": 35,
+              "minimum": 10,
+              "maximum": 120,
+              "unit": "mm"
+            },
+            "lip_height": {
+              "type": "number",
+              "title": "Front lip height (0 = flat)",
+              "default": 14,
+              "minimum": 0,
+              "maximum": 40,
+              "unit": "mm"
+            },
+            "arm_thickness": {
+              "type": "number",
+              "title": "Arm thickness",
+              "default": 6,
+              "minimum": 3.5,
+              "maximum": 12,
+              "unit": "mm"
+            },
+            "prong_spacing": {
+              "type": "number",
+              "title": "Prong spacing (double-prong)",
+              "default": 24,
+              "minimum": 12,
+              "maximum": 60,
+              "unit": "mm"
+            },
+            "stabilizer": {
+              "type": "boolean",
+              "title": "Lower stabilizer peg (40 mm below)",
+              "default": true,
+              "x-solidcraft-section": "Fit & options"
+            },
+            "board_thickness": {
+              "type": "number",
+              "title": "Board thickness",
+              "default": 5,
+              "minimum": 3.5,
+              "maximum": 8,
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0.25,
+              "minimum": 0,
+              "maximum": 1,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Skadis Hook",
+          "x-solidcraft-icon": "icons/skadis-hook.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "skadis-shelf-tray",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "SKÅDIS Shelf / Tray",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "width": {
+              "type": "number",
+              "title": "Tray width",
+              "default": 88,
+              "minimum": 40,
+              "maximum": 240,
+              "unit": "mm",
+              "x-solidcraft-section": "Setup & dimensions"
+            },
+            "depth": {
+              "type": "number",
+              "title": "Tray depth",
+              "default": 55,
+              "minimum": 25,
+              "maximum": 120,
+              "unit": "mm"
+            },
+            "back_height": {
+              "type": "number",
+              "title": "Back wall height",
+              "default": 48,
+              "minimum": 30,
+              "maximum": 120,
+              "unit": "mm"
+            },
+            "front_height": {
+              "type": "number",
+              "title": "Front lip height",
+              "default": 22,
+              "minimum": 10,
+              "maximum": 80,
+              "unit": "mm"
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 3.2,
+              "minimum": 2.4,
+              "maximum": 8,
+              "unit": "mm",
+              "x-solidcraft-section": "Fit & options"
+            },
+            "mount_style": {
+              "type": "string",
+              "title": "Mounting style",
+              "default": "clip-slots",
+              "oneOf": [
+                {
+                  "const": "clip-slots",
+                  "title": "Two-piece clip slots + flat clips"
+                },
+                {
+                  "const": "direct-hooks",
+                  "title": "Direct hooks on back wall"
+                }
+              ]
+            },
+            "board_thickness": {
+              "type": "number",
+              "title": "Board thickness",
+              "default": 5,
+              "minimum": 3.5,
+              "maximum": 8,
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0.25,
+              "minimum": 0,
+              "maximum": 1,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Shelf Tray",
+          "x-solidcraft-icon": "icons/skadis-shelf-tray.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "attach-snap",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Attach openGrid Snaps",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Target faces",
+              "description": "Pick one or more flat faces where 28 mm pitch openGrid snaps will be joined.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              },
+              "x-solidcraft-section": "Setup & dimensions"
+            },
+            "board_profile": {
+              "type": "string",
+              "title": "openGrid board profile",
+              "default": "full",
+              "oneOf": [
+                {
+                  "const": "full",
+                  "title": "Full board (6.8 mm)"
+                },
+                {
+                  "const": "lite",
+                  "title": "Lite board (4.0 mm)"
+                }
+              ]
+            },
+            "columns": {
+              "type": "integer",
+              "title": "Columns (28 mm pitch)",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 6
+            },
+            "rows": {
+              "type": "integer",
+              "title": "Rows (28 mm pitch)",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 4
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0.2,
+              "minimum": 0,
+              "maximum": 0.8,
+              "unit": "mm",
+              "x-solidcraft-section": "Fit & options"
+            },
+            "angle": {
+              "type": "number",
+              "title": "Rotation on face",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 360,
+              "unit": "deg"
+            }
+          },
+          "x-solidcraft-submit-label": "Attach openGrid Snap",
+          "x-solidcraft-icon": "icons/attach-snap.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "multiconnect-slot",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Attach Multiconnect Slots & Snaps",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Target faces",
+              "description": "Pick one or more flat faces to cut support-free Multiconnect slots.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              },
+              "x-solidcraft-section": "Setup & dimensions"
+            },
+            "columns": {
+              "type": "integer",
+              "title": "Columns (28 mm pitch)",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 6
+            },
+            "rows": {
+              "type": "integer",
+              "title": "Rows (28 mm pitch)",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 3
+            },
+            "board_profile": {
+              "type": "string",
+              "title": "openGrid board profile",
+              "default": "full",
+              "oneOf": [
+                {
+                  "const": "full",
+                  "title": "Full board (6.8 mm)"
+                },
+                {
+                  "const": "lite",
+                  "title": "Lite board (4.0 mm)"
+                }
+              ]
+            },
+            "generate_snaps": {
+              "type": "boolean",
+              "title": "Generate flat-printed snap connectors on Z = 0",
+              "default": true
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0.2,
+              "minimum": 0,
+              "maximum": 0.8,
+              "unit": "mm",
+              "x-solidcraft-section": "Fit & options"
+            },
+            "angle": {
+              "type": "number",
+              "title": "Rotation on face",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 360,
+              "unit": "deg"
+            }
+          },
+          "x-solidcraft-submit-label": "Cut Multiconnect Slot",
+          "x-solidcraft-icon": "icons/multiconnect-slot.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "cable-channel",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Underware Cable Channel",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "shape": {
+              "type": "string",
+              "title": "Channel shape",
+              "default": "straight",
+              "oneOf": [
+                {
+                  "const": "straight",
+                  "title": "Straight channel"
+                },
+                {
+                  "const": "elbow-90",
+                  "title": "90° elbow"
+                },
+                {
+                  "const": "t-junction",
+                  "title": "T-junction"
+                }
+              ],
+              "x-solidcraft-section": "Setup & dimensions"
+            },
+            "grid_length": {
+              "type": "integer",
+              "title": "Length (28 mm grid units)",
+              "default": 4,
+              "minimum": 2,
+              "maximum": 8
+            },
+            "channel_width": {
+              "type": "number",
+              "title": "Inner channel width",
+              "default": 20,
+              "minimum": 12,
+              "maximum": 45,
+              "unit": "mm"
+            },
+            "channel_height": {
+              "type": "number",
+              "title": "Inner channel height",
+              "default": 18,
+              "minimum": 10,
+              "maximum": 40,
+              "unit": "mm"
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 2.4,
+              "minimum": 2,
+              "maximum": 5,
+              "unit": "mm",
+              "x-solidcraft-section": "Fit & options"
+            },
+            "snap_lips": {
+              "type": "boolean",
+              "title": "Top cable retention lips",
+              "default": true
+            },
+            "board_profile": {
+              "type": "string",
+              "title": "openGrid board profile",
+              "default": "full",
+              "oneOf": [
+                {
+                  "const": "full",
+                  "title": "Full board (6.8 mm)"
+                },
+                {
+                  "const": "lite",
+                  "title": "Lite board (4.0 mm)"
+                }
+              ]
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0.2,
+              "minimum": 0,
+              "maximum": 0.8,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Cable Channel",
+          "x-solidcraft-icon": "icons/cable-channel.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "brick-cradle",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Power-Brick / Hub Cradle",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "brick_width": {
+              "type": "number",
+              "title": "Power-brick width",
+              "default": 52,
+              "minimum": 25,
+              "maximum": 120,
+              "unit": "mm",
+              "x-solidcraft-section": "Setup & dimensions"
+            },
+            "brick_thickness": {
+              "type": "number",
+              "title": "Power-brick thickness",
+              "default": 30,
+              "minimum": 18,
+              "maximum": 65,
+              "unit": "mm"
+            },
+            "grid_length": {
+              "type": "integer",
+              "title": "Cradle length (28 mm grid units)",
+              "default": 3,
+              "minimum": 2,
+              "maximum": 8
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 3.2,
+              "minimum": 2.4,
+              "maximum": 6,
+              "unit": "mm",
+              "x-solidcraft-section": "Fit & options"
+            },
+            "open_ends": {
+              "type": "boolean",
+              "title": "Open ends for cables",
+              "default": true
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0.3,
+              "minimum": 0,
+              "maximum": 0.8,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Brick Cradle",
+          "x-solidcraft-icon": "icons/brick-cradle.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "attach-hsw-plug",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Attach HSW Hex Plugs",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Target faces",
+              "description": "Pick one or more flat faces where HSW-compatible hex plugs will be joined.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              },
+              "x-solidcraft-section": "Setup & dimensions"
+            },
+            "plug_size": {
+              "type": "string",
+              "title": "Hex plug size",
+              "default": "wall-cell",
+              "oneOf": [
+                {
+                  "const": "wall-cell",
+                  "title": "20 mm wall cell (direct)"
+                },
+                {
+                  "const": "insert-13",
+                  "title": "13 mm hollow insert plug"
+                }
+              ]
+            },
+            "depth": {
+              "type": "number",
+              "title": "Plug depth",
+              "default": 8,
+              "minimum": 5,
+              "maximum": 15,
+              "unit": "mm"
+            },
+            "columns": {
+              "type": "integer",
+              "title": "Columns",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 4
+            },
+            "rows": {
+              "type": "integer",
+              "title": "Rows",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 3
+            },
+            "pitch": {
+              "type": "number",
+              "title": "Grid pitch",
+              "default": 23.6,
+              "minimum": 20,
+              "maximum": 50,
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0.2,
+              "minimum": 0,
+              "maximum": 0.8,
+              "unit": "mm",
+              "x-solidcraft-section": "Fit & options"
+            },
+            "angle": {
+              "type": "number",
+              "title": "Rotation on face",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 360,
+              "unit": "deg"
+            }
+          },
+          "x-solidcraft-submit-label": "Attach HSW Plug",
+          "x-solidcraft-icon": "icons/attach-hsw-plug.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "hsw-insert",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "HSW-Compatible Hex Insert",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "insert_type": {
+              "type": "string",
+              "title": "Insert type",
+              "default": "hollow",
+              "oneOf": [
+                {
+                  "const": "hollow",
+                  "title": "Hollow (13 mm hex socket)"
+                },
+                {
+                  "const": "screw",
+                  "title": "Screw mount (round bore)"
+                },
+                {
+                  "const": "hook",
+                  "title": "J-hook insert"
+                }
+              ]
+            },
+            "wall_depth": {
+              "type": "number",
+              "title": "Wall depth",
+              "default": 8,
+              "minimum": 5,
+              "maximum": 15,
+              "unit": "mm"
+            },
+            "bore_diameter": {
+              "type": "number",
+              "title": "Screw bore diameter (screw type)",
+              "default": 4.2,
+              "minimum": 2.5,
+              "maximum": 10,
+              "unit": "mm"
+            },
+            "arm_length": {
+              "type": "number",
+              "title": "Hook arm length (hook type)",
+              "default": 30,
+              "minimum": 12,
+              "maximum": 80,
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0.2,
+              "minimum": 0,
+              "maximum": 0.8,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create HSW Insert",
+          "x-solidcraft-icon": "icons/hsw-insert.svg"
+        }
+      },
+      {
+        "name": "attach-goews-cleat",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Attach GOEWS 45° Cleats",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Target faces",
+              "description": "Pick one or more flat faces where 42 mm pitch GOEWS-compatible cleats will be joined.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              },
+              "x-solidcraft-section": "Setup & dimensions"
+            },
+            "columns": {
+              "type": "integer",
+              "title": "Columns (42 mm Gridfinity pitch)",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 5
+            },
+            "cleat_width": {
+              "type": "number",
+              "title": "Cleat width",
+              "default": 24,
+              "minimum": 16,
+              "maximum": 36,
+              "unit": "mm"
+            },
+            "cleat_depth": {
+              "type": "number",
+              "title": "Cleat stand-off depth",
+              "default": 6,
+              "minimum": 4,
+              "maximum": 10,
+              "unit": "mm"
+            },
+            "cleat_height": {
+              "type": "number",
+              "title": "Cleat height",
+              "default": 16,
+              "minimum": 12,
+              "maximum": 24,
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0.2,
+              "minimum": 0,
+              "maximum": 0.8,
+              "unit": "mm",
+              "x-solidcraft-section": "Fit & options"
+            },
+            "angle": {
+              "type": "number",
+              "title": "Rotation on face",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 360,
+              "unit": "deg"
+            }
+          },
+          "x-solidcraft-submit-label": "Attach GOEWS Cleat",
+          "x-solidcraft-icon": "icons/attach-goews-cleat.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "goews-tile",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "GOEWS 42 mm Hex Tile",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "columns": {
+              "type": "integer",
+              "title": "Hex columns (42 mm pitch)",
+              "default": 3,
+              "minimum": 2,
+              "maximum": 5
+            },
+            "rows": {
+              "type": "integer",
+              "title": "Hex rows (36.37 mm pitch)",
+              "default": 2,
+              "minimum": 2,
+              "maximum": 4
+            },
+            "tile_thickness": {
+              "type": "number",
+              "title": "Tile thickness",
+              "default": 8,
+              "minimum": 6,
+              "maximum": 12,
+              "unit": "mm"
+            },
+            "cell_wall": {
+              "type": "number",
+              "title": "Hex cell wall thickness",
+              "default": 3.2,
+              "minimum": 2.4,
+              "maximum": 5,
+              "unit": "mm"
+            },
+            "screw_diameter": {
+              "type": "number",
+              "title": "Corner screw hole diameter",
+              "default": 4.5,
+              "minimum": 3.5,
+              "maximum": 6,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create GOEWS Tile",
+          "x-solidcraft-icon": "icons/goews-tile.svg"
+        }
+      },
+      {
+        "name": "attach-french-cleat",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Attach 45° French Cleat",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Target faces",
+              "description": "Pick one or more flat back faces where the 45° French Cleat hanger bar will be joined.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              },
+              "x-solidcraft-section": "Setup & dimensions"
+            },
+            "cleat_length": {
+              "type": "number",
+              "title": "Cleat length",
+              "default": 100,
+              "minimum": 30,
+              "maximum": 300,
+              "unit": "mm"
+            },
+            "cleat_thickness": {
+              "type": "number",
+              "title": "Cleat thickness",
+              "default": 15,
+              "minimum": 8,
+              "maximum": 25,
+              "unit": "mm"
+            },
+            "cleat_height": {
+              "type": "number",
+              "title": "Cleat height",
+              "default": 36,
+              "minimum": 20,
+              "maximum": 80,
+              "unit": "mm"
+            },
+            "lower_spacer": {
+              "type": "boolean",
+              "title": "Lower plumb spacer bar",
+              "default": true
+            },
+            "spacer_offset": {
+              "type": "number",
+              "title": "Spacer offset below cleat",
+              "default": 60,
+              "minimum": 30,
+              "maximum": 200,
+              "unit": "mm"
+            },
+            "angle": {
+              "type": "number",
+              "title": "Rotation on face",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 360,
+              "unit": "deg",
+              "x-solidcraft-section": "Fit & options"
+            }
+          },
+          "x-solidcraft-submit-label": "Attach French Cleat",
+          "x-solidcraft-icon": "icons/attach-french-cleat.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "french-cleat-rail",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "French Cleat Wall Rail",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "length": {
+              "type": "number",
+              "title": "Rail length",
+              "default": 180,
+              "minimum": 60,
+              "maximum": 300,
+              "unit": "mm",
+              "x-solidcraft-section": "Setup & dimensions"
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Cleat thickness",
+              "default": 15,
+              "minimum": 8,
+              "maximum": 25,
+              "unit": "mm"
+            },
+            "height": {
+              "type": "number",
+              "title": "Cleat height",
+              "default": 40,
+              "minimum": 24,
+              "maximum": 80,
+              "unit": "mm"
+            },
+            "screw_holes": {
+              "type": "integer",
+              "title": "Wall screw holes",
+              "default": 3,
+              "minimum": 2,
+              "maximum": 6,
+              "x-solidcraft-section": "Fit & options"
+            },
+            "screw_diameter": {
+              "type": "number",
+              "title": "Screw hole diameter",
+              "default": 5,
+              "minimum": 3.5,
+              "maximum": 8,
+              "unit": "mm"
+            },
+            "countersink": {
+              "type": "boolean",
+              "title": "Countersink screw holes",
+              "default": true
+            },
+            "include_hanger": {
+              "type": "boolean",
+              "title": "Include matching hanger rail",
+              "default": true
+            }
+          },
+          "x-solidcraft-submit-label": "Create Cleat Rail",
+          "x-solidcraft-icon": "icons/french-cleat-rail.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "attach-euro-hooks",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Attach Euro-Pegboard Hooks",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Target faces",
+              "description": "Pick one or more flat back faces for 10×10 mm / 38 mm pitch Euro-pegboard hooks.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              },
+              "x-solidcraft-section": "Setup & dimensions"
+            },
+            "columns": {
+              "type": "integer",
+              "title": "Columns (38 mm pitch)",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 6
+            },
+            "rows": {
+              "type": "integer",
+              "title": "Rows (38 mm pitch)",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 3
+            },
+            "panel_thickness": {
+              "type": "number",
+              "title": "Metal panel thickness",
+              "default": 1.5,
+              "minimum": 1,
+              "maximum": 4,
+              "unit": "mm"
+            },
+            "stabilizer": {
+              "type": "boolean",
+              "title": "Lower stabilizer pegs (38 mm below)",
+              "default": true,
+              "x-solidcraft-section": "Fit & options"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0.25,
+              "minimum": 0,
+              "maximum": 0.8,
+              "unit": "mm"
+            },
+            "angle": {
+              "type": "number",
+              "title": "Rotation on face",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 360,
+              "unit": "deg"
+            }
+          },
+          "x-solidcraft-submit-label": "Attach Euro Hooks",
+          "x-solidcraft-icon": "icons/attach-euro-hooks.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "attach-pegboard-hooks",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Attach 1/4\" Pegboard Hooks",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "array",
+              "title": "Target faces",
+              "description": "Pick one or more flat back faces for 1/4\" (6.35 mm) pegboard hooks.",
+              "minItems": 1,
+              "maxItems": 16,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              },
+              "x-solidcraft-section": "Setup & dimensions"
+            },
+            "columns": {
+              "type": "integer",
+              "title": "Columns",
+              "default": 2,
+              "minimum": 1,
+              "maximum": 8
+            },
+            "rows": {
+              "type": "integer",
+              "title": "Rows",
+              "default": 1,
+              "minimum": 1,
+              "maximum": 3
+            },
+            "hole_diameter": {
+              "type": "number",
+              "title": "Pegboard hole diameter",
+              "default": 6.35,
+              "minimum": 4.5,
+              "maximum": 8,
+              "unit": "mm"
+            },
+            "board_thickness": {
+              "type": "number",
+              "title": "Board thickness",
+              "default": 6.35,
+              "minimum": 3,
+              "maximum": 10,
+              "unit": "mm"
+            },
+            "pitch": {
+              "type": "number",
+              "title": "Hole pitch",
+              "default": 25.4,
+              "minimum": 20,
+              "maximum": 38,
+              "unit": "mm"
+            },
+            "stabilizer": {
+              "type": "boolean",
+              "title": "Lower alignment pins",
+              "default": true,
+              "x-solidcraft-section": "Fit & options"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Fit clearance",
+              "default": 0.2,
+              "minimum": 0,
+              "maximum": 0.8,
+              "unit": "mm"
+            },
+            "angle": {
+              "type": "number",
+              "title": "Rotation on face",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 360,
+              "unit": "deg"
+            }
+          },
+          "x-solidcraft-submit-label": "Attach Pegboard Hooks",
+          "x-solidcraft-icon": "icons/attach-pegboard-hooks.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      }
+    ]
+  }
+}

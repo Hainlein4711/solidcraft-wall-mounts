@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "id": "wall-mounts",
+  "name": "Wall Mounts",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.68.0",
+  "summary": "Hooks, clips & shelves for SKÅDIS, openGrid, Multiconnect, HSW/GOEWS, French cleats and pegboards: put mounts on any face of your part, or print them alone.",
+  "description": "README.md",
+  "category": "organizers",
+  "tags": [
+    "wall-mount",
+    "skadis",
+    "opengrid",
+    "multiconnect",
+    "hsw",
+    "french-cleat",
+    "pegboard",
+    "hooks",
+    "organizer",
+    "3d-printing"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "wall-mounts-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/attach-clip-mount.png",
+      "role": "image"
+    },
+    {
+      "path": "images/attach-euro-hooks.png",
+      "role": "image"
+    },
+    {
+      "path": "images/attach-french-cleat.png",
+      "role": "image"
+    },
+    {
+      "path": "images/attach-goews-cleat.png",
+      "role": "image"
+    },
+    {
+      "path": "images/attach-hooks.png",
+      "role": "image"
+    },
+    {
+      "path": "images/attach-hsw-plug.png",
+      "role": "image"
+    },
+    {
+      "path": "images/attach-pegboard-hooks.png",
+      "role": "image"
+    },
+    {
+      "path": "images/attach-snap.png",
+      "role": "image"
+    },
+    {
+      "path": "images/brick-cradle.png",
+      "role": "image"
+    },
+    {
+      "path": "images/cable-channel.png",
+      "role": "image"
+    },
+    {
+      "path": "images/french-cleat-rail.png",
+      "role": "image"
+    },
+    {
+      "path": "images/goews-tile.png",
+      "role": "image"
+    },
+    {
+      "path": "images/hook-double-prong.png",
+      "role": "image"
+    },
+    {
+      "path": "images/hook-j.png",
+      "role": "image"
+    },
+    {
+      "path": "images/hsw-insert.png",
+      "role": "image"
+    },
+    {
+      "path": "images/multiconnect-slot.png",
+      "role": "image"
+    },
+    {
+      "path": "images/shelf-tray-clips.png",
+      "role": "image"
+    },
+    {
+      "path": "images/shelf-tray-direct.png",
+      "role": "image"
+    }
+  ]
+}

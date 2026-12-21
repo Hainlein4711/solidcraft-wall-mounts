@@ -1,0 +1,32 @@
+{
+  "entry": "attach-pegboard-hooks",
+  "design": "big-plate.sc",
+  "params": {
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          150,
+          150,
+          10
+        ]
+      }
+    ],
+    "columns": 3,
+    "rows": 2,
+    "stabilizer": false
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "hooks": 6,
+        "stabilizers": 0
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

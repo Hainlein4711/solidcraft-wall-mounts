@@ -1,0 +1,20 @@
+{
+  "entry": "french-cleat-rail",
+  "params": {
+    "length": 120,
+    "screw_holes": 2,
+    "countersink": false,
+    "include_hanger": false
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "length": 120,
+        "screw_holes": 2
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

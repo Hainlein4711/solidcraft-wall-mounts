@@ -1,0 +1,32 @@
+{
+  "entry": "attach-euro-hooks",
+  "design": "big-plate.sc",
+  "params": {
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          150,
+          150,
+          10
+        ]
+      }
+    ],
+    "columns": 2,
+    "rows": 1,
+    "stabilizer": true
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "hooks": 2,
+        "stabilizers": 2
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

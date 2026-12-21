@@ -1,0 +1,10 @@
+{
+  "entry": "brick-cradle",
+  "params": {
+    "brick_width": 10
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "between 25 and 120"
+  }
+}

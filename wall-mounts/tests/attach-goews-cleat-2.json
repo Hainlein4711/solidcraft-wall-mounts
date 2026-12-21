@@ -1,0 +1,31 @@
+{
+  "entry": "attach-goews-cleat",
+  "design": "big-plate.sc",
+  "params": {
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          150,
+          150,
+          10
+        ]
+      }
+    ],
+    "columns": 2,
+    "cleat_width": 24
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "cleats": 2,
+        "columns": 2
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

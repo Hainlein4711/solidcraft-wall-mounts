@@ -1,0 +1,17 @@
+{
+  "entry": "hsw-insert",
+  "params": {
+    "insert_type": "hollow",
+    "wall_depth": 8
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "insert_type": "hollow"
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

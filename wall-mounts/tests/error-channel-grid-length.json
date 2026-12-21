@@ -1,0 +1,10 @@
+{
+  "entry": "cable-channel",
+  "params": {
+    "grid_length": 1
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "between 2 and 8"
+  }
+}

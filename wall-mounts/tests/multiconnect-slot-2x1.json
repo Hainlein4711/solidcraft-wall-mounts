@@ -1,0 +1,32 @@
+{
+  "entry": "multiconnect-slot",
+  "design": "big-plate.sc",
+  "params": {
+    "faces": [
+      {
+        "type": "face",
+        "body": "Plate",
+        "index": 0,
+        "point": [
+          150,
+          150,
+          10
+        ]
+      }
+    ],
+    "columns": 2,
+    "rows": 1,
+    "generate_snaps": true
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "slots": 2,
+        "snaps_generated": 2
+      }
+    },
+    "model": {
+      "body_count": 3
+    }
+  }
+}

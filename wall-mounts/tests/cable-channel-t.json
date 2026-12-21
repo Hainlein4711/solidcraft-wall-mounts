@@ -1,0 +1,19 @@
+{
+  "entry": "cable-channel",
+  "params": {
+    "shape": "t-junction",
+    "grid_length": 4,
+    "snap_lips": false
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "shape": "t-junction",
+        "grid_length": 4
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}
