@@ -65,6 +65,10 @@ SKÅDIS dimensions: `5.0 mm` slot width, `15.0 mm` slot height, `40.0 mm` pitch 
 - The **Attach** tools work on the face you pick when you run them. If you later change the part so that face moves or shrinks, run the tool again: SolidCraft does not re-run plugin tools when earlier features change.
 - Clip and snap tools lay their loose parts flat on `Z = 0` next to your part, ready to print without supports.
 
+## In SolidCraft
+
+![Wall Mounts in SolidCraft](images/in-app.png)
+
 ## Previews
 
 | SKÅDIS hooks (`attach-skadis-hooks`) | SKÅDIS clip slots + flat clips (`attach-skadis-clip-mount`) |
