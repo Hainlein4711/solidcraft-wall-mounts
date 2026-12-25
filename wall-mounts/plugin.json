@@ -1,7 +1,7 @@
 {
   "id": "wall-mounts",
   "name": "Wall Mounts",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "min_host_version": "0.68.0",
   "description": "Wall-system attachments in one plugin: SKÅDIS-compatible hooks, clips and shelves; openGrid snaps, Multiconnect slots, Underware channels; HSW and GOEWS hex-wall parts; French cleats and pegboard hooks.",
   "updates": {
