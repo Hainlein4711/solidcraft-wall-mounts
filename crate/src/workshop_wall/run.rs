@@ -1,6 +1,7 @@
 //! Workshop Wall Mounts for SolidCraft: 45° French Cleats, Euro-pegboard & 1/4" pegboard hooks.
 use crate::component::craft::plugin::commands;
 use crate::component::craft::plugin::types::{FieldFailure, PluginError};
+use crate::names;
 use serde_json::{Value, json};
 
 use super::attach_euro_hooks;
@@ -38,7 +39,7 @@ fn flat_face_frame(
 }
 
 fn run_sketch_extrude(sk: &Value, lines: &Value, ext: &Value) -> Result<String, PluginError> {
-    let reply = parse(&commands::run("sketch.create", &sk.to_string())?)?;
+    let reply = parse(&names::run("sketch.create", &sk.to_string())?)?;
     let id = reply.get("sketch").cloned().unwrap_or(Value::Null);
     let mut line_call = lines.clone();
     line_call["sketch"] = id.clone();

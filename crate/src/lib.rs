@@ -4,6 +4,7 @@
 #![cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
 
 mod hex_wall;
+mod names;
 mod opengrid;
 mod skadis;
 mod workshop_wall;
@@ -16,6 +17,8 @@ mod component {
     use craft::plugin::types::{FieldFailure, PluginError};
     use exports::craft::plugin::entry::Guest;
     use serde_json::Value;
+
+    use crate::names;
 
     const STANDALONE: &[&str] = &[
         "skadis-hook",
@@ -31,6 +34,7 @@ mod component {
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
+            names::start();
             let params: Value =
                 serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
             let result = crate::skadis::run::execute(&entry, &params)
