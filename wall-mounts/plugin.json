@@ -1,7 +1,7 @@
 {
   "id": "wall-mounts",
   "name": "Wall Mounts",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "min_host_version": "0.68.0",
   "description": "Wall-system attachments in one plugin: SKÅDIS-compatible hooks, clips and shelves; openGrid snaps, Multiconnect slots, Underware channels; HSW and GOEWS hex-wall parts; French cleats and pegboard hooks.",
   "updates": {
@@ -101,6 +101,7 @@
             "columns": {
               "type": "integer",
               "title": "Columns (40 mm pitch)",
+              "description": "Number of mounts side by side on each picked face.",
               "default": 2,
               "minimum": 1,
               "maximum": 6
@@ -108,6 +109,7 @@
             "rows": {
               "type": "integer",
               "title": "Rows (40 mm pitch)",
+              "description": "Number of rows of mounts on each picked face. More rows carry more weight.",
               "default": 1,
               "minimum": 1,
               "maximum": 3
@@ -115,6 +117,7 @@
             "hook_style": {
               "type": "string",
               "title": "Hook style",
+              "description": "Reinforced adds a 45° support under the hook, which makes it stronger. Classic is a plain L-shaped hook.",
               "default": "reinforced",
               "oneOf": [
                 {
@@ -130,6 +133,7 @@
             "stabilizer": {
               "type": "string",
               "title": "Lower stabilizer pegs",
+              "description": "Pegs in the row below the hooks that keep the part from swinging. Staggered moves them 20 mm sideways.",
               "default": "aligned-40",
               "oneOf": [
                 {
@@ -150,6 +154,7 @@
             "board_thickness": {
               "type": "number",
               "title": "Board thickness",
+              "description": "Measure your board. SKÅDIS boards are about 5 mm thick.",
               "default": 5,
               "minimum": 3.5,
               "maximum": 8,
@@ -158,6 +163,7 @@
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Play between the hook and the slot in the board. Raise it if the fit is too tight, lower it if it is loose.",
               "default": 0.25,
               "minimum": 0,
               "maximum": 1,
@@ -167,6 +173,7 @@
             "angle": {
               "type": "number",
               "title": "Rotation on face",
+              "description": "Turns the mounts on the picked face. Use it if they do not point up.",
               "default": 0,
               "minimum": 0,
               "maximum": 360,
@@ -206,6 +213,7 @@
             "columns": {
               "type": "integer",
               "title": "Columns (40 mm pitch)",
+              "description": "Number of mounts side by side on each picked face.",
               "default": 2,
               "minimum": 1,
               "maximum": 6
@@ -213,6 +221,7 @@
             "rows": {
               "type": "integer",
               "title": "Rows (40 mm pitch)",
+              "description": "Number of rows of mounts on each picked face. More rows carry more weight.",
               "default": 1,
               "minimum": 1,
               "maximum": 3
@@ -220,6 +229,7 @@
             "board_thickness": {
               "type": "number",
               "title": "Board thickness",
+              "description": "Measure your board. SKÅDIS boards are about 5 mm thick.",
               "default": 5,
               "minimum": 3.5,
               "maximum": 8,
@@ -228,6 +238,7 @@
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Play between the clip, its slot and the board. Raise it if the fit is too tight, lower it if it is loose.",
               "default": 0.25,
               "minimum": 0,
               "maximum": 1,
@@ -238,11 +249,13 @@
             "generate_clips": {
               "type": "boolean",
               "title": "Generate flat-printed clips on Z = 0",
+              "description": "Also creates the clips that go into the slots, lying flat so that they print strongest.",
               "default": true
             },
             "angle": {
               "type": "number",
               "title": "Rotation on face",
+              "description": "Turns the mounts on the picked face. Use it if they do not point up.",
               "default": 0,
               "minimum": 0,
               "maximum": 360,
@@ -265,6 +278,7 @@
             "hook_type": {
               "type": "string",
               "title": "Hook type",
+              "description": "J-hook has a sloped front lip, L-hook a straight one. Double-prong holds a tool between two arms.",
               "default": "j-hook",
               "oneOf": [
                 {
@@ -289,6 +303,7 @@
             "arm_length": {
               "type": "number",
               "title": "Arm length",
+              "description": "How far the arm reaches out from the board.",
               "default": 35,
               "minimum": 10,
               "maximum": 120,
@@ -297,6 +312,7 @@
             "lip_height": {
               "type": "number",
               "title": "Front lip height (0 = flat)",
+              "description": "Height of the edge at the front that keeps things from sliding off. 0 leaves the arm flat.",
               "default": 14,
               "minimum": 0,
               "maximum": 40,
@@ -305,6 +321,7 @@
             "arm_thickness": {
               "type": "number",
               "title": "Arm thickness",
+              "description": "Thickness of the arm and the upright. Thicker arms carry more.",
               "default": 6,
               "minimum": 3.5,
               "maximum": 12,
@@ -313,6 +330,7 @@
             "prong_spacing": {
               "type": "number",
               "title": "Prong spacing (double-prong)",
+              "description": "Free width between the two arms of the double-prong hook. At least 4 mm more than the arm thickness.",
               "default": 24,
               "minimum": 12,
               "maximum": 60,
@@ -321,12 +339,14 @@
             "stabilizer": {
               "type": "boolean",
               "title": "Lower stabilizer peg (40 mm below)",
+              "description": "Adds a peg 40 mm below the hook that keeps it from swinging.",
               "default": true,
               "x-solidcraft-section": "Fit & options"
             },
             "board_thickness": {
               "type": "number",
               "title": "Board thickness",
+              "description": "Measure your board. SKÅDIS boards are about 5 mm thick.",
               "default": 5,
               "minimum": 3.5,
               "maximum": 8,
@@ -335,6 +355,7 @@
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Play between the hook and the slot in the board. Raise it if the fit is too tight, lower it if it is loose.",
               "default": 0.25,
               "minimum": 0,
               "maximum": 1,
@@ -358,6 +379,7 @@
             "width": {
               "type": "number",
               "title": "Tray width",
+              "description": "Outside width of the tray.",
               "default": 88,
               "minimum": 40,
               "maximum": 240,
@@ -367,6 +389,7 @@
             "depth": {
               "type": "number",
               "title": "Tray depth",
+              "description": "Outside depth of the tray, from the board to the front.",
               "default": 55,
               "minimum": 25,
               "maximum": 120,
@@ -375,6 +398,7 @@
             "back_height": {
               "type": "number",
               "title": "Back wall height",
+              "description": "Height of the wall against the board. It must be at least 24 mm more than the wall thickness to hold the mounts.",
               "default": 48,
               "minimum": 30,
               "maximum": 120,
@@ -383,6 +407,7 @@
             "front_height": {
               "type": "number",
               "title": "Front lip height",
+              "description": "Height of the front and side walls. Not more than the back wall.",
               "default": 22,
               "minimum": 10,
               "maximum": 80,
@@ -391,6 +416,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the walls and the floor.",
               "default": 3.2,
               "minimum": 2.4,
               "maximum": 8,
@@ -400,6 +426,7 @@
             "mount_style": {
               "type": "string",
               "title": "Mounting style",
+              "description": "Clip slots take separate clips that print flat. Direct hooks are part of the back wall.",
               "default": "clip-slots",
               "oneOf": [
                 {
@@ -418,6 +445,7 @@
             "board_thickness": {
               "type": "number",
               "title": "Board thickness",
+              "description": "Measure your board. SKÅDIS boards are about 5 mm thick.",
               "default": 5,
               "minimum": 3.5,
               "maximum": 8,
@@ -426,6 +454,7 @@
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Play between the hooks or clips and the board. Raise it if the fit is too tight, lower it if it is loose.",
               "default": 0.25,
               "minimum": 0,
               "maximum": 1,
@@ -466,6 +495,7 @@
             "board_profile": {
               "type": "string",
               "title": "openGrid board profile",
+              "description": "Choose the openGrid board on your wall. It sets the length of the snaps.",
               "default": "full",
               "oneOf": [
                 {
@@ -481,6 +511,7 @@
             "columns": {
               "type": "integer",
               "title": "Columns (28 mm pitch)",
+              "description": "Number of mounts side by side on each picked face.",
               "default": 2,
               "minimum": 1,
               "maximum": 6
@@ -488,6 +519,7 @@
             "rows": {
               "type": "integer",
               "title": "Rows (28 mm pitch)",
+              "description": "Number of rows of mounts on each picked face. More rows carry more weight.",
               "default": 1,
               "minimum": 1,
               "maximum": 4
@@ -495,6 +527,7 @@
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Play on each side of the snap in the board. Raise it if the fit is too tight, lower it if it is loose.",
               "default": 0.2,
               "minimum": 0,
               "maximum": 0.8,
@@ -505,6 +538,7 @@
             "angle": {
               "type": "number",
               "title": "Rotation on face",
+              "description": "Turns the mounts on the picked face. Use it if they do not point up.",
               "default": 0,
               "minimum": 0,
               "maximum": 360,
@@ -544,6 +578,7 @@
             "columns": {
               "type": "integer",
               "title": "Columns (28 mm pitch)",
+              "description": "Number of mounts side by side on each picked face.",
               "default": 2,
               "minimum": 1,
               "maximum": 6
@@ -551,6 +586,7 @@
             "rows": {
               "type": "integer",
               "title": "Rows (28 mm pitch)",
+              "description": "Number of rows of mounts on each picked face. More rows carry more weight.",
               "default": 1,
               "minimum": 1,
               "maximum": 3
@@ -558,6 +594,7 @@
             "board_profile": {
               "type": "string",
               "title": "openGrid board profile",
+              "description": "Choose the openGrid board on your wall. It sets the length of the snaps.",
               "default": "full",
               "oneOf": [
                 {
@@ -573,11 +610,13 @@
             "generate_snaps": {
               "type": "boolean",
               "title": "Generate flat-printed snap connectors on Z = 0",
+              "description": "Also creates the snap connectors that go into the slots, lying flat so that they print strongest.",
               "default": true
             },
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Play between the snap connector and its slot. Raise it if the fit is too tight, lower it if it is loose.",
               "default": 0.2,
               "minimum": 0,
               "maximum": 0.8,
@@ -588,6 +627,7 @@
             "angle": {
               "type": "number",
               "title": "Rotation on face",
+              "description": "Turns the mounts on the picked face. Use it if they do not point up.",
               "default": 0,
               "minimum": 0,
               "maximum": 360,
@@ -610,6 +650,7 @@
             "shape": {
               "type": "string",
               "title": "Channel shape",
+              "description": "Straight run, corner, or a run with a branch in the middle.",
               "default": "straight",
               "oneOf": [
                 {
@@ -630,6 +671,7 @@
             "grid_length": {
               "type": "integer",
               "title": "Length (28 mm grid units)",
+              "description": "Length of the main run. One unit is 28 mm.",
               "default": 4,
               "minimum": 2,
               "maximum": 8
@@ -637,6 +679,7 @@
             "channel_width": {
               "type": "number",
               "title": "Inner channel width",
+              "description": "Free width inside the channel.",
               "default": 20,
               "minimum": 12,
               "maximum": 45,
@@ -645,6 +688,7 @@
             "channel_height": {
               "type": "number",
               "title": "Inner channel height",
+              "description": "Free height inside the channel.",
               "default": 18,
               "minimum": 10,
               "maximum": 40,
@@ -653,6 +697,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the floor and the side walls.",
               "default": 2.4,
               "minimum": 2,
               "maximum": 5,
@@ -662,6 +707,7 @@
             "snap_lips": {
               "type": "boolean",
               "title": "Top cable retention lips",
+              "description": "Small edges at the top of the walls that keep the cables in.",
               "default": true
             },
             "board_profile": {
@@ -705,6 +751,7 @@
             "brick_width": {
               "type": "number",
               "title": "Power-brick width",
+              "description": "Measure the power brick at its widest point.",
               "default": 52,
               "minimum": 25,
               "maximum": 120,
@@ -714,6 +761,7 @@
             "brick_thickness": {
               "type": "number",
               "title": "Power-brick thickness",
+              "description": "Measure how far the power brick stands out from the wall.",
               "default": 30,
               "minimum": 18,
               "maximum": 65,
@@ -722,6 +770,7 @@
             "grid_length": {
               "type": "integer",
               "title": "Cradle length (28 mm grid units)",
+              "description": "Length of the cradle. One unit is 28 mm.",
               "default": 3,
               "minimum": 2,
               "maximum": 8
@@ -729,6 +778,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the cradle walls and its mounting flanges.",
               "default": 3.2,
               "minimum": 2.4,
               "maximum": 6,
@@ -738,11 +788,13 @@
             "open_ends": {
               "type": "boolean",
               "title": "Open ends for cables",
+              "description": "Leaves both ends open for the cables. Off closes them.",
               "default": true
             },
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Play around the power brick. Raise it if the brick is too tight.",
               "default": 0.3,
               "minimum": 0,
               "maximum": 0.8,
@@ -783,6 +835,7 @@
             "plug_size": {
               "type": "string",
               "title": "Hex plug size",
+              "description": "Choose the 20 mm plug to go straight into the wall cell, or the 13 mm plug to go into a hollow insert.",
               "default": "wall-cell",
               "oneOf": [
                 {
@@ -798,6 +851,7 @@
             "depth": {
               "type": "number",
               "title": "Plug depth",
+              "description": "How far the plug goes into the wall.",
               "default": 8,
               "minimum": 5,
               "maximum": 15,
@@ -806,6 +860,7 @@
             "columns": {
               "type": "integer",
               "title": "Columns",
+              "description": "Number of mounts side by side on each picked face.",
               "default": 2,
               "minimum": 1,
               "maximum": 4
@@ -813,6 +868,7 @@
             "rows": {
               "type": "integer",
               "title": "Rows",
+              "description": "Number of rows of mounts on each picked face. More rows carry more weight.",
               "default": 1,
               "minimum": 1,
               "maximum": 3
@@ -820,6 +876,7 @@
             "pitch": {
               "type": "number",
               "title": "Grid pitch",
+              "description": "Distance between neighbouring cells, from middle to middle. It must be larger than the plug.",
               "default": 23.6,
               "minimum": 20,
               "maximum": 50,
@@ -828,6 +885,7 @@
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Play on each side of the hexagonal plug. Raise it if the fit is too tight, lower it if it is loose.",
               "default": 0.2,
               "minimum": 0,
               "maximum": 0.8,
@@ -838,6 +896,7 @@
             "angle": {
               "type": "number",
               "title": "Rotation on face",
+              "description": "Turns the mounts on the picked face. Use it if they do not point up.",
               "default": 0,
               "minimum": 0,
               "maximum": 360,
@@ -860,6 +919,7 @@
             "insert_type": {
               "type": "string",
               "title": "Insert type",
+              "description": "Hollow takes a 13 mm plug, screw mount has a round hole for a screw, and J-hook holds things directly.",
               "default": "hollow",
               "oneOf": [
                 {
@@ -883,6 +943,7 @@
             "wall_depth": {
               "type": "number",
               "title": "Wall depth",
+              "description": "How far the insert goes into the wall.",
               "default": 8,
               "minimum": 5,
               "maximum": 15,
@@ -891,6 +952,7 @@
             "bore_diameter": {
               "type": "number",
               "title": "Screw bore diameter (screw type)",
+              "description": "Diameter of the hole for the screw. Only used by the screw mount.",
               "default": 4.2,
               "minimum": 2.5,
               "maximum": 10,
@@ -899,6 +961,7 @@
             "arm_length": {
               "type": "number",
               "title": "Hook arm length (hook type)",
+              "description": "How far the hook reaches out. Only used by the J-hook.",
               "default": 30,
               "minimum": 12,
               "maximum": 80,
@@ -907,6 +970,7 @@
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Play on each side of the hexagonal insert. Raise it if the fit is too tight, lower it if it is loose.",
               "default": 0.2,
               "minimum": 0,
               "maximum": 0.8,
@@ -946,6 +1010,7 @@
             "columns": {
               "type": "integer",
               "title": "Columns (42 mm Gridfinity pitch)",
+              "description": "Number of mounts side by side on each picked face.",
               "default": 2,
               "minimum": 1,
               "maximum": 5
@@ -953,6 +1018,7 @@
             "cleat_width": {
               "type": "number",
               "title": "Cleat width",
+              "description": "Width of each cleat.",
               "default": 24,
               "minimum": 16,
               "maximum": 36,
@@ -961,6 +1027,7 @@
             "cleat_depth": {
               "type": "number",
               "title": "Cleat stand-off depth",
+              "description": "Distance between the part and the hooked edge of the cleat.",
               "default": 6,
               "minimum": 4,
               "maximum": 10,
@@ -969,6 +1036,7 @@
             "cleat_height": {
               "type": "number",
               "title": "Cleat height",
+              "description": "Height of each cleat.",
               "default": 16,
               "minimum": 12,
               "maximum": 24,
@@ -977,6 +1045,7 @@
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Extra room behind the cleat on top of the stand-off depth. Raise it if the cleat is too tight on the tile.",
               "default": 0.2,
               "minimum": 0,
               "maximum": 0.8,
@@ -987,6 +1056,7 @@
             "angle": {
               "type": "number",
               "title": "Rotation on face",
+              "description": "Turns the mounts on the picked face. Use it if they do not point up.",
               "default": 0,
               "minimum": 0,
               "maximum": 360,
@@ -1009,6 +1079,7 @@
             "columns": {
               "type": "integer",
               "title": "Hex columns (42 mm pitch)",
+              "description": "Number of cells side by side.",
               "default": 3,
               "minimum": 2,
               "maximum": 5
@@ -1016,6 +1087,7 @@
             "rows": {
               "type": "integer",
               "title": "Hex rows (36.37 mm pitch)",
+              "description": "Number of cells on top of each other.",
               "default": 2,
               "minimum": 2,
               "maximum": 4
@@ -1023,6 +1095,7 @@
             "tile_thickness": {
               "type": "number",
               "title": "Tile thickness",
+              "description": "Thickness of the wall tile.",
               "default": 8,
               "minimum": 6,
               "maximum": 12,
@@ -1031,6 +1104,7 @@
             "cell_wall": {
               "type": "number",
               "title": "Hex cell wall thickness",
+              "description": "Thickness of the walls between the cells. Thicker walls carry more.",
               "default": 3.2,
               "minimum": 2.4,
               "maximum": 5,
@@ -1039,6 +1113,7 @@
             "screw_diameter": {
               "type": "number",
               "title": "Corner screw hole diameter",
+              "description": "Diameter of the holes in the corners. Choose a little more than the screw.",
               "default": 4.5,
               "minimum": 3.5,
               "maximum": 6,
@@ -1077,6 +1152,7 @@
             "cleat_length": {
               "type": "number",
               "title": "Cleat length",
+              "description": "Width of the cleat along the wall.",
               "default": 100,
               "minimum": 30,
               "maximum": 300,
@@ -1085,6 +1161,7 @@
             "cleat_thickness": {
               "type": "number",
               "title": "Cleat thickness",
+              "description": "How far the cleat stands out from the part. Use the same value as on the wall rail.",
               "default": 15,
               "minimum": 8,
               "maximum": 25,
@@ -1093,6 +1170,7 @@
             "cleat_height": {
               "type": "number",
               "title": "Cleat height",
+              "description": "Height of the cleat. At least 2 mm more than its thickness.",
               "default": 36,
               "minimum": 20,
               "maximum": 80,
@@ -1101,11 +1179,13 @@
             "lower_spacer": {
               "type": "boolean",
               "title": "Lower plumb spacer bar",
+              "description": "Adds a bar below the cleat with the same thickness, so that the part hangs straight.",
               "default": true
             },
             "spacer_offset": {
               "type": "number",
               "title": "Spacer offset below cleat",
+              "description": "Distance from the middle of the cleat down to the middle of the spacer bar.",
               "default": 60,
               "minimum": 30,
               "maximum": 200,
@@ -1114,6 +1194,7 @@
             "angle": {
               "type": "number",
               "title": "Rotation on face",
+              "description": "Turns the mounts on the picked face. Use it if they do not point up.",
               "default": 0,
               "minimum": 0,
               "maximum": 360,
@@ -1137,6 +1218,7 @@
             "length": {
               "type": "number",
               "title": "Rail length",
+              "description": "Length of the rail along the wall.",
               "default": 180,
               "minimum": 60,
               "maximum": 300,
@@ -1146,6 +1228,7 @@
             "thickness": {
               "type": "number",
               "title": "Cleat thickness",
+              "description": "How far the rail stands out from the wall. Use the same value as on the hanger.",
               "default": 15,
               "minimum": 8,
               "maximum": 25,
@@ -1154,6 +1237,7 @@
             "height": {
               "type": "number",
               "title": "Cleat height",
+              "description": "Height of the rail. At least 4 mm more than its thickness.",
               "default": 40,
               "minimum": 24,
               "maximum": 80,
@@ -1162,6 +1246,7 @@
             "screw_holes": {
               "type": "integer",
               "title": "Wall screw holes",
+              "description": "Number of holes along the rail for fixing it to the wall.",
               "default": 3,
               "minimum": 2,
               "maximum": 6,
@@ -1170,6 +1255,7 @@
             "screw_diameter": {
               "type": "number",
               "title": "Screw hole diameter",
+              "description": "Diameter of the wall screw holes. Choose a little more than the screw.",
               "default": 5,
               "minimum": 3.5,
               "maximum": 8,
@@ -1178,11 +1264,13 @@
             "countersink": {
               "type": "boolean",
               "title": "Countersink screw holes",
+              "description": "Sinks the heads of flat-head screws into the rail.",
               "default": true
             },
             "include_hanger": {
               "type": "boolean",
               "title": "Include matching hanger rail",
+              "description": "Also creates the matching rail for the part that hangs on the wall.",
               "default": true
             }
           },
@@ -1219,6 +1307,7 @@
             "columns": {
               "type": "integer",
               "title": "Columns (38 mm pitch)",
+              "description": "Number of mounts side by side on each picked face.",
               "default": 2,
               "minimum": 1,
               "maximum": 6
@@ -1226,6 +1315,7 @@
             "rows": {
               "type": "integer",
               "title": "Rows (38 mm pitch)",
+              "description": "Number of rows of mounts on each picked face. More rows carry more weight.",
               "default": 1,
               "minimum": 1,
               "maximum": 3
@@ -1233,6 +1323,7 @@
             "panel_thickness": {
               "type": "number",
               "title": "Metal panel thickness",
+              "description": "Measure the metal panel. The hooks reach around this thickness.",
               "default": 1.5,
               "minimum": 1,
               "maximum": 4,
@@ -1241,12 +1332,14 @@
             "stabilizer": {
               "type": "boolean",
               "title": "Lower stabilizer pegs (38 mm below)",
+              "description": "Adds pegs one hole below the hooks that keep the part from swinging.",
               "default": true,
               "x-solidcraft-section": "Fit & options"
             },
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Play between the hook and the square hole. Raise it if the fit is too tight, lower it if it is loose.",
               "default": 0.25,
               "minimum": 0,
               "maximum": 0.8,
@@ -1256,6 +1349,7 @@
             "angle": {
               "type": "number",
               "title": "Rotation on face",
+              "description": "Turns the mounts on the picked face. Use it if they do not point up.",
               "default": 0,
               "minimum": 0,
               "maximum": 360,
@@ -1295,6 +1389,7 @@
             "columns": {
               "type": "integer",
               "title": "Columns",
+              "description": "Number of mounts side by side on each picked face.",
               "default": 2,
               "minimum": 1,
               "maximum": 8
@@ -1302,6 +1397,7 @@
             "rows": {
               "type": "integer",
               "title": "Rows",
+              "description": "Number of rows of mounts on each picked face. More rows carry more weight.",
               "default": 1,
               "minimum": 1,
               "maximum": 3
@@ -1309,6 +1405,7 @@
             "hole_diameter": {
               "type": "number",
               "title": "Pegboard hole diameter",
+              "description": "Measure the holes of your pegboard. The hooks are made to fit them.",
               "default": 6.35,
               "minimum": 4.5,
               "maximum": 8,
@@ -1317,6 +1414,7 @@
             "board_thickness": {
               "type": "number",
               "title": "Board thickness",
+              "description": "Measure your pegboard. The hooks reach around this thickness.",
               "default": 6.35,
               "minimum": 3,
               "maximum": 10,
@@ -1325,6 +1423,7 @@
             "pitch": {
               "type": "number",
               "title": "Hole pitch",
+              "description": "Distance between the holes, from middle to middle. 25.4 mm is one inch.",
               "default": 25.4,
               "minimum": 20,
               "maximum": 38,
@@ -1333,12 +1432,14 @@
             "stabilizer": {
               "type": "boolean",
               "title": "Lower alignment pins",
+              "description": "Adds pins one hole below the hooks that keep the part from swinging.",
               "default": true,
               "x-solidcraft-section": "Fit & options"
             },
             "clearance": {
               "type": "number",
               "title": "Fit clearance",
+              "description": "Play between the hook and the round hole. Raise it if the fit is too tight, lower it if it is loose.",
               "default": 0.2,
               "minimum": 0,
               "maximum": 0.8,
@@ -1348,6 +1449,7 @@
             "angle": {
               "type": "number",
               "title": "Rotation on face",
+              "description": "Turns the mounts on the picked face. Use it if they do not point up.",
               "default": 0,
               "minimum": 0,
               "maximum": 360,
