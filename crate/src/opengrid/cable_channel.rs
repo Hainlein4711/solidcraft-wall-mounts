@@ -3,8 +3,7 @@
 use serde_json::{Value, json};
 
 use super::common::{
-    BoardProfile, OPENGRID_PITCH, PlanError, boolean, box_call, choice, field, integer, number,
-    parse_board_profile, round,
+    OPENGRID_PITCH, PlanError, boolean, box_call, choice, field, integer, number, round,
 };
 
 pub const BODY: &str = "Underware Cable Channel";
@@ -34,8 +33,6 @@ pub struct Request {
     pub channel_height: f64,
     pub wall: f64,
     pub snap_lips: bool,
-    pub board_profile: BoardProfile,
-    pub clearance: f64,
     pub total_length: f64,
 }
 
@@ -60,8 +57,6 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
     let channel_height = number(params, "channel_height", 18.0, (10.0, 40.0))?;
     let wall = number(params, "wall", 2.4, (2.0, 5.0))?;
     let snap_lips = boolean(params, "snap_lips", true)?;
-    let board_profile = parse_board_profile(params)?;
-    let clearance = number(params, "clearance", 0.2, (0.0, 0.8))?;
     let total_length = round((grid_length as f64) * OPENGRID_PITCH);
 
     Ok(Request {
@@ -71,8 +66,6 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
         channel_height,
         wall,
         snap_lips,
-        board_profile,
-        clearance,
         total_length,
     })
 }

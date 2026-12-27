@@ -1,7 +1,7 @@
 {
   "id": "wall-mounts",
   "name": "Wall Mounts",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "min_host_version": "0.68.0",
   "description": "Wall-system attachments in one plugin: SKÅDIS-compatible hooks, clips and shelves; openGrid snaps, Multiconnect slots, Underware channels; HSW and GOEWS hex-wall parts; French cleats and pegboard hooks.",
   "updates": {
@@ -709,30 +709,6 @@
               "title": "Top cable retention lips",
               "description": "Small edges at the top of the walls that keep the cables in.",
               "default": true
-            },
-            "board_profile": {
-              "type": "string",
-              "title": "openGrid board profile",
-              "default": "full",
-              "oneOf": [
-                {
-                  "const": "full",
-                  "title": "Full board (6.8 mm)"
-                },
-                {
-                  "const": "lite",
-                  "title": "Lite board (4.0 mm)"
-                }
-              ]
-            },
-            "clearance": {
-              "type": "number",
-              "title": "Fit clearance",
-              "default": 0.2,
-              "minimum": 0,
-              "maximum": 0.8,
-              "unit": "mm",
-              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-wall-mounts#readme"
             }
           },
           "x-solidcraft-submit-label": "Create Cable Channel",
