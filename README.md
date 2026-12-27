@@ -39,7 +39,7 @@ SKÅDIS dimensions: `5.0 mm` slot width, `15.0 mm` slot height, `40.0 mm` pitch 
 |---|---|---|
 | `wall-mounts.attach-snap` | **Attach openGrid Snaps** | Joins a `28 mm` pitch grid of openGrid-compatible snaps (`full` 6.8 mm or `lite` 4.0 mm board profile) onto any picked flat face. |
 | `wall-mounts.multiconnect-slot` | **Attach Multiconnect Slots & Snaps** | Cuts support-free Multiconnect-compatible keyhole slots into any picked flat face and generates matching flat-printed snap connectors on `Z = 0`. |
-| `wall-mounts.cable-channel` | **Underware Cable Channel** | Underware-style snap-in cable channels (`straight`, `elbow-90`, `t-junction`) in `28 mm` grid increments. |
+| `wall-mounts.cable-channel` | **Underware Cable Channel** | Underware-style cable channels (`straight`, `elbow-90`, `t-junction`) in `28 mm` grid increments, with a 4.2 mm screw hole in every grid cell of the main run. |
 | `wall-mounts.brick-cradle` | **Power-Brick / Hub Cradle** | Under-desk or wall cradles for power bricks and hubs with `28 mm`-pitched mounting flanges. |
 
 ### HSW & GOEWS hex walls (Hex Wall Mounts drop-down)
