@@ -7,6 +7,6 @@
   },
   "expect": {
     "error": "invalid_input",
-    "message": "cannot exceed back_height"
+    "message": "cannot exceed Back wall height"
   }
 }
